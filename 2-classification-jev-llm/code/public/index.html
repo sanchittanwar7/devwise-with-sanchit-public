@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>classification lab — model vs jev vs llm</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="site-head">
+    <div class="head-title">
+      <h1>classification lab</h1>
+      <p class="subtitle">traditional classifier <span class="sep">·</span> jev (typesafe) <span class="sep">·</span> deepseek v4 pro</p>
+    </div>
+    <div class="status-line" id="status-line">[—] loading…</div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="classify" role="tab">[+] classify</button>
+    <button class="tab" data-tab="compare" role="tab">[+] jev vs llm</button>
+  </nav>
+
+  <main>
+    <section id="view-classify" class="view">
+      <div id="classify-sections"></div>
+    </section>
+
+    <section id="view-compare" class="view hidden">
+      <article class="compare-card">
+        <header class="section-head">
+          <h2>[+] jev vs llm — bulk comparison</h2>
+          <p class="task-desc">
+            upload up to 1000 queries (ticket descriptions or product reviews).
+            the list is sent to both <strong>jev</strong> and <strong>deepseek v4 pro</strong>,
+            and we compare total cost and time.
+          </p>
+        </header>
+
+        <div class="compare-controls">
+          <label class="field">
+            <span class="field-label">task</span>
+            <select id="compare-task"></select>
+          </label>
+
+          <label class="drop" id="drop">
+            <input type="file" id="file-input" accept=".csv,.tsv,.txt,.jsonl" hidden />
+            <span class="drop-title">[+] drop a file, or click to browse</span>
+            <span class="drop-sub">one query per line · csv/tsv with optional label column · txt · jsonl</span>
+          </label>
+
+          <div class="compare-meta" id="compare-meta">[—] no file loaded</div>
+
+          <button class="btn btn-primary" id="run-compare" disabled>run comparison</button>
+        </div>
+      </article>
+
+      <div class="progress hidden" id="progress">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="progress-meta" id="progress-meta">[—] starting…</div>
+      </div>
+
+      <div class="compare-results hidden" id="compare-results">
+        <div class="summary-grid" id="summary-grid"></div>
+        <div class="detail-wrap">
+          <div class="detail-head">
+            <span class="detail-title" id="detail-title">[+] per-query detail</span>
+            <button class="btn btn-secondary btn-sm" id="download-csv" disabled>download csv</button>
+          </div>
+          <div class="detail-scroll">
+            <table class="detail-table" id="detail-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <span>devwise with sanchit</span>
+    <span class="sep">·</span>
+    <span>pricing shown is configurable in <code>.env</code> — verify before recording</span>
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
