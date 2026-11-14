@@ -1,0 +1,22 @@
+{
+  "name": "agent-evals-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A small benchmarking framework for agent evals: question bank + CLI + collector + dashboard.",
+  "bin": {
+    "eval": "bin/eval.js"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dashboard": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}

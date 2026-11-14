@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>agent evals</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wordmark" aria-label="agent evals">
+      <pre>██████╗ ██╗   ██╗ █████╗ ██╗     ███████╗
+██╔══██╗██║   ██║██╔══██╗██║     ██╔════╝
+██████╔╝██║   ██║███████║██║     ███████╗
+██╔══██╗╚██╗ ██╔╝██╔══██║██║     ╚════██║
+██████╔╝ ╚████╔╝ ██║  ██║███████╗███████║
+╚═════╝   ╚═══╝  ╚═╝  ╚═╝╚══════╝╚══════╝</pre>
+    </div>
+    <div class="topbar-meta">
+      <div class="status-chip" id="provider-chip">[ ] provider</div>
+      <div class="status-chip" id="live-chip">[·] idle</div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="tabs" id="task-tabs"></section>
+
+    <section class="toolbar" id="config-toolbar" hidden>
+      <label class="field">
+        <span class="field-label" id="config-label-a">[+] config</span>
+        <select id="config-select"></select>
+      </label>
+      <label class="field" id="config-field-b" hidden>
+        <span class="field-label">[=] compare to</span>
+        <select id="config-select-b"></select>
+      </label>
+      <button class="btn" id="compare-btn">[=] compare</button>
+    </section>
+
+    <section class="metrics" id="metrics" hidden></section>
+
+    <section class="compare" id="compare" hidden></section>
+
+    <section class="runs" id="runs" hidden>
+      <div class="section-label">[+] runs</div>
+      <div class="runs-table" id="runs-table"></div>
+    </section>
+
+    <section class="empty" id="empty">
+      <p>[x] no results yet</p>
+      <p class="dim">run an eval, then this dashboard fills in:</p>
+      <pre class="hint">node bin/eval.js run --task add-oauth --runs 5</pre>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">[·] agent evals</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
