@@ -1,0 +1,12 @@
+:root{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#f4f0e9;background:#201d1d}*{box-sizing:border-box}body{margin:0}main{max-width:900px;padding:36px 24px;margin:auto}header,.row{display:flex;justify-content:space-between;align-items:center;gap:20px}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.05em;margin:0}p{line-height:1.5;color:#bdb5ad}.eyebrow{font-size:13px;letter-spacing:.15em;color:#f0813f;font-weight:bold}label{display:block;font-weight:bold;margin:20px 0 8px}select,textarea{width:100%;background:#302c2a;border:1px solid #6a6059;color:#fff;border-radius:4px;padding:13px;font:inherit}textarea{resize:vertical}button{background:#f0813f;border:0;border-radius:4px;color:#201d1d;padding:12px 18px;font:inherit;font-weight:bold;cursor:pointer;white-space:nowrap}button:disabled{opacity:.5;cursor:wait}#clear{background:transparent;border:1px solid #6a6059;color:#f4f0e9}.note{font-size:13px}.messages{height:38vh;min-height:220px;overflow:auto;border:1px solid #554e48;padding:20px;margin:20px 0}.message{margin:0 0 20px;white-space:pre-wrap;line-height:1.55;overflow-wrap:anywhere}.message strong{display:block;color:#f0813f;margin-bottom:5px}.empty{color:#aaa}#status{color:#f0813f;font-size:14px}.row{margin-top:12px}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f0813f;outline-offset:2px}@media(max-width:550px){header{align-items:flex-start;flex-direction:column}.messages{height:35vh}}
+
+/* Match the workshop presentation's light palette. */
+:root{color-scheme:light;color:#191919;background:#fff}
+p,.empty{color:#393939}
+.eyebrow,.message strong,#status{color:#a63d00}
+select,textarea{background:#fff;color:#191919;border-color:#777}
+select::placeholder,textarea::placeholder{color:#666}
+.messages{border-color:#aaa}
+button{background:#a63d00;color:#fff}
+#clear{color:#191919;border-color:#777}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:#a63d00}
